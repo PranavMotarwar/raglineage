@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RagLineage is an open-source Python engine for tracing retrieved evidence to its source, tracking dataset changes, and auditing RAG answers.">
+<title>RagLineage — Follow the evidence</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<header class="wrap nav">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="32"> RagLineage</a>
+  <nav aria-label="Main"><a href="#lineage">Lineage</a><a href="#workflow">Workflow</a><a href="#versions">Versions</a><a href="#quickstart">Quickstart</a></nav>
+  <a class="button subtle" href="https://github.com/PranavMotarwar/raglineage">GitHub</a>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="hero">
+  <div class="intro">
+    <p class="eyebrow"><span></span> Open-source RAG engine</p>
+    <h1 id="hero">Every answer<br>has a <em>source.</em></h1>
+    <p class="lede">Trace retrieved evidence back to its source, see what changed between dataset versions, and audit the answers your RAG system returns.</p>
+    <div class="actions"><a class="button primary" href="#quickstart">Get started</a><a class="button subtle" href="#lineage">Explore the trace</a></div>
+    <div class="install"><code>pip install raglineage</code><button type="button" class="copy" data-copy="pip install raglineage" aria-label="Copy install command">Copy</button></div>
+  </div>
+  <figure class="trace" id="lineage" aria-label="Interactive example lineage trace">
+    <figcaption><span><i></i> Evidence trace</span><span>Interactive example</span></figcaption>
+    <div class="canvas"><div class="trace-field" aria-hidden="true"></div>
+      <div class="query">QUERY <strong>What is the refund window?</strong></div>
+      <div class="graph" role="group" aria-label="Inspect a lineage stage">
+        <button class="node source" type="button" data-stage="source" aria-pressed="false"><b aria-hidden="true">▤</b><span><strong>Source</strong><small>refund-policy.pdf</small></span></button>
+        <span class="wire" aria-hidden="true"></span>
+        <button class="node chunk" type="button" data-stage="chunk" aria-pressed="false"><b aria-hidden="true">▦</b><span><strong>Lineage node</strong><small>ln_92af · v1.0</small></span></button>
+        <span class="wire" aria-hidden="true"></span>
+        <button class="node answer" type="button" data-stage="answer" aria-pressed="true"><b aria-hidden="true">✓</b><span><strong>Answer</strong><small>1 linked source</small></span></button>
+      </div>
+      <div class="inspection" aria-live="polite"><div class="inspection-head"><span id="stage-label">RETRIEVED ANSWER</span><span id="stage-meta">DATASET v1.0</span></div><p id="stage-text">Refunds are available within 30 days of purchase.</p><code id="stage-ref">refund-policy.pdf · page 2</code></div>
+    </div>
+  </figure>
+</section>
+<div class="rail"><div class="wrap"><span>Python 3.10+</span><span>Apache 2.0</span><span>Offline lexical retrieval</span><span>Python API &amp; CLI</span></div></div>
+<section class="wrap section" id="capabilities">
+  <p class="eyebrow"><span></span> Capabilities</p>
+  <h2>Follow the evidence.</h2>
+  <div class="features">
+    <article><div class="feature-icon" aria-hidden="true">▤</div><h3>Trace each result</h3><p>Go from a retrieved chunk to its file, page, or row. Inspect the recorded transforms and content hash along the way.</p></article>
+    <article><div class="feature-icon" aria-hidden="true">≋</div><h3>Compare dataset versions</h3><p>See which sources changed between versions and use incremental rebuilds to update your index.</p></article>
+    <article><div class="feature-icon" aria-hidden="true">✓</div><h3>Audit an answer</h3><p>Inspect the evidence linked to an answer and check for stale sources or version inconsistencies.</p></article>
+  </div>
+</section>
+<section class="wrap section workflow" id="workflow">
+  <div class="section-intro">
+    <p class="eyebrow"><span></span> Workflow</p>
+    <h2>From files to<br>auditable answers.</h2>
+    <p>RagLineage records provenance when it indexes your data and carries it through retrieval.</p>
+  </div>
+  <ol class="workflow-steps">
+    <li><span aria-hidden="true">▤</span><div><h3>Ingest sources</h3><p>Bring in documents and tabular data. Keep the source location attached to each passage.</p></div></li>
+    <li><span aria-hidden="true">▦</span><div><h3>Build the lineage graph</h3><p>Record each chunk’s dataset version, content hash, and transform chain.</p></div></li>
+    <li><span aria-hidden="true">⌕</span><div><h3>Retrieve and inspect</h3><p>Query the index and inspect the linked evidence before passing context to your model.</p></div></li>
+  </ol>
+</section>
+<section class="wrap section version-section" id="versions">
+  <div class="section-intro">
+    <p class="eyebrow"><span></span> Dataset versions</p>
+    <h2>See what changed.</h2>
+    <p>Compare a retrieved passage across two example snapshots to see how a source edit changes the evidence available to your RAG system.</p>
+  </div>
+  <div class="version-panel">
+    <div class="code-head"><span>refund-policy.pdf</span><span>Illustrative data</span></div>
+    <div class="version-controls" role="group" aria-label="Select a version view">
+      <button type="button" data-version="diff" aria-pressed="true">Compare</button>
+      <button type="button" data-version="v1" aria-pressed="false">v1.0</button>
+      <button type="button" data-version="v2" aria-pressed="false">v2.0</button>
+    </div>
+    <div class="version-output" aria-live="polite">
+      <p id="version-summary">One passage changed between v1.0 and v2.0.</p>
+      <div class="revision old" data-revision="v1"><strong>v1.0 · Before</strong><p>Refunds are available within <mark>30 days</mark> of purchase.</p></div>
+      <div class="revision new" data-revision="v2"><strong>v2.0 · After</strong><p>Refunds are available within <mark>45 days</mark> of purchase.</p></div>
+    </div>
+  </div>
+</section>
+<section class="wrap section quickstart" id="quickstart">
+  <div><p class="eyebrow"><span></span> Quickstart</p><h2>Start with your own data.</h2><p>Install RagLineage, point it at a folder of documents, and run a query. This example uses the offline hash backend and NumPy store.</p><a class="button subtle" href="https://github.com/PranavMotarwar/raglineage#quickstart">Read the docs</a></div>
+  <div class="code-panel"><div class="code-head"><span>Python</span><button type="button" class="copy" data-copy-target="example">Copy</button></div>
+  <pre><code id="example">from raglineage import RagLineage
+
+rag = RagLineage(
+    source="./data",
+    embed_backend="hash",
+    store_backend="numpy",
+)
+rag.build(version="v1.0")
+
+answer = rag.query("What is the refund policy?", k=5)
+print(rag.audit(answer).model_dump_json(indent=2))</code></pre></div>
+</section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt=""> RagLineage</a><div><a href="https://github.com/PranavMotarwar/raglineage">GitHub</a><a href="https://pypi.org/project/raglineage/">PyPI</a></div></footer>
+<div id="copy-status" class="sr-only" role="status"></div>
+</body>
+</html>
